@@ -1,4 +1,4 @@
-# Sistema de Atendimento ao Cliente com IA | TP3
+# Sistema de Atendimento ao Cliente com IA
 
 ## Objetivo
 
@@ -162,6 +162,7 @@ O comando executa todas as células e salva as saídas no próprio arquivo. Outr
 │   ├── planejamento_tp3.md        planejamento do modelo e do teste adversarial
 │   ├── planejamento.md            mesmo conteúdo, com o nome da estrutura do enunciado
 │   ├── dfd.png, dfd.mmd           diagrama de fluxo de dados
+├── pentest/                       Contém PDF com a documentação completa os arquivos gerados nos testes de segurança.
 ├── tests/                         testes de segurança (pytest + TestClient)
 ├── zap/
 │   ├── scan_passivo_zap_TP3.md    análise dos findings Medium e High
@@ -175,7 +176,9 @@ O comando executa todas as células e salva as saídas no próprio arquivo. Outr
 └── README.md
 ```
 
-## Alterações na API no TP3
+---
+
+# Alterações na API no TP3
 
 | Alteração | Motivo |
 |---|---|
@@ -207,7 +210,9 @@ Os controles de segurança do TP2 (JWT, BOLA, validação, rate limit, CORS e he
 | Modelo candidato e `CountVectorizer` | [`others/planejamento_tp3.md`](others/planejamento_tp3.md), seções 1 e 2 |
 | Alvo do teste adversarial | [`others/planejamento_tp3.md`](others/planejamento_tp3.md), seção 3 (endereço a preencher após o deploy) |
 
-## TP5 — Agente com ferramenta adicional e pentest adversarial
+---
+
+# TP5 — Agente com ferramenta adicional e pentest adversarial
 
 O TP5 adiciona, em cima da mesma API: uma ferramenta nova para o agente de atendimento, demonstrações de
 `tool_use_behavior`/`tool_choice` e de memória persistente com `SQLiteSession`, e um pentest adversarial.
