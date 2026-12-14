@@ -1,6 +1,25 @@
 # Sistema de Atendimento ao Cliente com IA
+> *Repositorio utilizado para o cumprimento do **Projeto de Bloco: Análise e Segurança de Agentes de IA (2026.4T)** pelo Instituto Infnet* 
+>
+> *Professor Tiago Cariolano de Souza Xavier*
+> 
+> *Julho - Dezembro de 2026*
 
-## Objetivo
+## Autores
+
+- Caique Sanderson de Sá Borges
+- Filipe Vasconcelos Vilarino
+- João Victor Cicero de Miranda Teixeira Ramos
+- José Augusto Nascimento Rosa Santos
+
+---
+
+## Apresentação do trabalho:
+[`unavailable`]()
+
+---
+
+## Objetivo do projeto
 
 Classificar a intenção de mensagens de atendimento ao cliente (`Billing inquiry`, `Cancellation request`, `Product inquiry`, `Refund request` e `Technical issue`) e expor essa classificação por uma API FastAPI segura.
 
@@ -10,12 +29,6 @@ O TP3 fecha a primeira fase do projeto e prepara a segunda:
 - **API blindada:** suíte de testes de segurança com pytest, CI no GitHub Actions e auditoria final com OWASP ZAP.
 - **Planejamento:** modelo candidato, representação do texto com `CountVectorizer` e alvo do teste adversarial.
 
-## Autores
-
-- Caique Sanderson de Sá Borges
-- Filipe Vasconcelos Vilarino
-- João Victor Cicero de Miranda Teixeira Ramos
-- José Augusto Nascimento Rosa Santos
 
 ## Instalação
 
