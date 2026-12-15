@@ -2,13 +2,13 @@
 
 import jwt
 
-from config import ACCESS_TOKEN_EXPIRE_MINUTES, ALGORITHM, SECRET_KEY
+from config import ACCESS_TOKEN_EXPIRE_MINUTES, ALGORITHM, SECRET_KEY, ADMIN_USERNAME, ADMIN_PASSWORD, ANALISTA_USERNAME, ANALISTA_PASSWORD
 
 WRONG_CREDENTIALS = {"detail": "Usuario ou senha incorretos"}
 
 
 def test_credenciais_validas_emitem_jwt(login):
-    response = login("admin", "Infnet@2025")
+    response = login(ADMIN_USERNAME, ADMIN_PASSWORD)
 
     assert response.status_code == 200
     body = response.json()
@@ -20,14 +20,14 @@ def test_credenciais_validas_emitem_jwt(login):
 
 
 def test_resposta_com_token_nao_pode_ir_para_cache(login):
-    response = login("analista", "Analista@2025")
+    response = login(ANALISTA_USERNAME, ANALISTA_PASSWORD)
 
     assert response.status_code == 200
     assert response.headers["cache-control"] == "no-store"
 
 
 def test_senha_errada_retorna_401_sem_token(login):
-    response = login("admin", "senha-errada")
+    response = login(ADMIN_USERNAME, "senha-errada")
 
     assert response.status_code == 401
     assert response.json() == WRONG_CREDENTIALS
@@ -45,13 +45,12 @@ def test_usuario_inexistente_responde_igual_a_senha_errada(login):
 
 
 def test_senha_de_outro_usuario_nao_autentica(login):
-    response = login("admin", "Analista@2025")
-
+    response = login(ADMIN_USERNAME, ANALISTA_PASSWORD)
     assert response.status_code == 401
 
 
 def test_login_sem_campos_obrigatorios_retorna_422(client):
-    response = client.post("/auth/token", data={"username": "admin"})
+    response = client.post("/auth/token", data={"username": ADMIN_USERNAME})
 
     assert response.status_code == 422
     assert response.json()["detail"][0]["loc"] == ["body", "password"]

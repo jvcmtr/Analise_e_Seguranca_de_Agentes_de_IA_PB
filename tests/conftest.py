@@ -31,7 +31,12 @@ os.environ["DATABASE_PATH"] = str(Path(_tmp_dir) / _db_filename)
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
-from config import DATABASE_PATH  # noqa: E402
+
+from config import ( # noqa: E402
+    DATABASE_PATH,
+    ADMIN_USERNAME, ADMIN_PASSWORD,
+    ANALISTA_USERNAME, ANALISTA_PASSWORD
+)
 from sqlite_database import build_database  # noqa: E402
 
 build_database(DATABASE_PATH)
@@ -39,14 +44,9 @@ build_database(DATABASE_PATH)
 from main import app  # noqa: E402
 from security.rate_limit import limiter  # noqa: E402
 
-ADMIN = (
-    os.getenv("TEST_ADMIN_USER", "admin"),
-    os.getenv("TEST_ADMIN_PASSWORD", "Infnet@2025"),
-)
-ANALISTA = (
-    os.getenv("TEST_ANALISTA_USER", "analista"),
-    os.getenv("TEST_ANALISTA_PASSWORD", "Analista@2025"),
-)
+ADMIN = ADMIN_USERNAME, ADMIN_PASSWORD
+
+ANALISTA = ANALISTA_USERNAME, ANALISTA_PASSWORD
 
 
 @pytest.fixture(scope="session")

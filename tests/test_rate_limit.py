@@ -2,7 +2,7 @@
 
 from fastapi.testclient import TestClient
 
-from config import LOGIN_RATE_LIMIT
+from config import LOGIN_RATE_LIMIT, ADMIN_USERNAME, ADMIN_PASSWORD
 from main import app
 
 LIMIT = int(LOGIN_RATE_LIMIT.split("/")[0])  # 10
@@ -47,7 +47,7 @@ def test_senha_correta_tambem_e_bloqueada_apos_o_limite(client, login):
     for _ in range(LIMIT):
         bad_login(client)
 
-    response = login("admin", "Infnet@2025")
+    response = login(ADMIN_USERNAME, ADMIN_PASSWORD)
 
     assert response.status_code == 429
     assert "access_token" not in response.json()
