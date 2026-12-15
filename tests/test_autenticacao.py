@@ -15,7 +15,7 @@ def test_credenciais_validas_emitem_jwt(login):
     assert body["token_type"] == "bearer"
     assert body["expires_in"] == ACCESS_TOKEN_EXPIRE_MINUTES * 60
     claims = jwt.decode(body["access_token"], SECRET_KEY, algorithms=[ALGORITHM])
-    assert claims["sub"] == "admin"
+    assert claims["sub"] == ADMIN_USERNAME
     assert claims["exp"] > claims["iat"]
 
 
