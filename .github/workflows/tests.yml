@@ -17,7 +17,19 @@ jobs:
     timeout-minutes: 15
 
     env:
-      SECRET_KEY: ${{ secrets.SECRET_APP_KEY }}
+      SECRET_KEY:         ${{ secrets.SECRET_APP_KEY }}
+      
+      ADMIN_PASSWORD:     ${{ secrets.ADMIN_PASSWORD }}
+      ANALISTA_PASSWORD:  ${{ secrets.ANALISTA_PASSWORD }}
+      AGENT_API_PASSWORD: ${{ secrets.AGENT_API_PASSWORD }}
+
+      ADMIN_USERNAME:     "admin_teste"
+      ANALISTA_USERNAME:  "analista_teste"
+      AGENT_API_USERNAME: "agente_teste"
+
+      AI_PROVIDER_KEY:      ${{ secrets.AI_PROVIDER_KEY }}
+      AI_PROVIDER_BASE_URL: "https://generativelanguage.googleapis.com/v1beta/openai/"
+      AI_PROVIDER_MODEL:    "gemini-3.5-flash-lite"
 
     steps:
       - name: Obter o codigo do repositorio

@@ -28,6 +28,16 @@ API_URL = "http://127.0.0.1:8000"
 DATABASE_PATH = _resolve_fastapi_path(load_var("DATABASE_PATH", "database.db"))
 DATABASE_URL = f"sqlite:///{DATABASE_PATH}"
 
+#       Usuarios utilizados para popular o banco
+ADMIN_USERNAME = load_var("ADMIN_USERNAME", "admin")
+ADMIN_PASSWORD = load_var("ADMIN_PASSWORD")
+
+ANALISTA_USERNAME = load_var("ANALISTA_USERNAME", "analista")
+ANALISTA_PASSWORD = load_var("ANALISTA_PASSWORD")
+
+AGENT_API_USERNAME = load_var("AGENT_API_USERNAME", "agent")
+AGENT_API_PASSWORD= load_var("AGENT_API_PASSWORD")
+
 
 # --- CORS -------------------------------------------------------------------------------------------
 # Allowlist explicita de origens (front-ends autorizados a chamar a API pelo navegador).
@@ -70,8 +80,9 @@ SWAGGER_UI_CSS_SRI = "sha384-z/AtSaOHGn5MJ5auAHXUypohywlIWLBZo1jeGmhdpVIbCnFhxAH
 MODELS_DIR = Path(__file__).resolve().parent / load_var("PREDICTION_MODELS_FOLDER")
 MODEL_NAME = load_var("PREDICTION_MODEL_NAME")
 
-OPENAI_API_KEY = load_var("OPENAI_API_KEY", None)
+AI_PROVIDER_KEY=load_var("AI_PROVIDER_KEY") 
+AI_PROVIDER_BASE_URL=load_var("AI_PROVIDER_BASE_URL") 
+AI_PROVIDER_MODEL=load_var("AI_PROVIDER_MODEL")
 
-AGENT_MODEL = load_var("AGENT_MODEL",)
 AGENT_API_USERNAME = load_var("AGENT_API_USERNAME", "agent")
-AGENT_API_PASSWORD = "Analista@2025" # Mesma do analista
+AGENT_API_PASSWORD = load_var("AGENT_API_PASSWORD") # Mesma do analista

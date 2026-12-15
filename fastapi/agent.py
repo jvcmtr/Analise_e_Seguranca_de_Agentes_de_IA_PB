@@ -1,6 +1,5 @@
 import asyncio
 import json
-import os
 
 import httpx
 from pydantic import BaseModel, Field
@@ -15,7 +14,7 @@ from agents import (
 )
 from openai import AsyncOpenAI
 
-from config import OPENAI_API_KEY, AGENT_MODEL, AGENT_API_USERNAME, AGENT_API_PASSWORD, API_URL
+from config import AI_PROVIDER_BASE_URL, AI_PROVIDER_KEY, AI_PROVIDER_MODEL, AGENT_API_USERNAME, AGENT_API_PASSWORD, API_URL
 
 # A SDK tenta por padrao enviar tracing para o backend de observabilidade da OpenAI, usando a mesma
 # API key configurada acima. Como aqui a chave e de outro provedor (DeepSeek), essa chamada sempre
@@ -24,18 +23,9 @@ set_tracing_disabled(True)
 
 _cached_token: str | None = None
 
-# A SDK do openai-agents fala com a API Responses por padrao, que nem toda provedora compativel com a
-# interface da OpenAI implementa (e o caso da DeepSeek, usada nesta demonstracao). Por isso o cliente usa
-# OpenAIChatCompletionsModel, que fala com o endpoint /chat/completions, compativel com DeepSeek, OpenAI
-# e qualquer provedor que siga o mesmo contrato.
-_openai_client = AsyncOpenAI(
-    api_key=OPENAI_API_KEY,
-    base_url=os.getenv("AGENT_BASE_URL", "https://api.deepseek.com"),
-)
 
-
-def _build_model() -> OpenAIChatCompletionsModel:
-    return OpenAIChatCompletionsModel(model=AGENT_MODEL, openai_client=_openai_client)
+_client = AsyncOpenAI(api_key=AI_PROVIDER_KEY, base_url=AI_PROVIDER_BASE_URL)
+_model = OpenAIChatCompletionsModel( model=AI_PROVIDER_MODEL, openai_client=_client)
 
 
 SYSTEM_PROMPT = """Você é um assistente de atendimento ao cliente.
@@ -109,7 +99,7 @@ async def buscar_prediction(input: BuscarPredictionInput) -> str:
 customer_support_agent = Agent(
     name="AtendimentoCliente",
     instructions=SYSTEM_PROMPT,
-    model=_build_model(),
+    model=_model,
     tools=[classify_ticket, buscar_prediction],
 )
 
@@ -119,7 +109,7 @@ customer_support_agent = Agent(
 customer_support_agent_stop_on_first_tool = Agent(
     name="AtendimentoCliente-StopOnFirstTool",
     instructions=SYSTEM_PROMPT,
-    model=_build_model(),
+    model=_model,
     tools=[classify_ticket, buscar_prediction],
     tool_use_behavior="stop_on_first_tool",
 )
@@ -130,7 +120,7 @@ customer_support_agent_stop_on_first_tool = Agent(
 customer_support_agent_forced_tool = Agent(
     name="AtendimentoCliente-ToolChoiceForcado",
     instructions=SYSTEM_PROMPT,
-    model=_build_model(),
+    model=_model,
     tools=[classify_ticket, buscar_prediction],
     model_settings=ModelSettings(tool_choice="classify_ticket"),
 )

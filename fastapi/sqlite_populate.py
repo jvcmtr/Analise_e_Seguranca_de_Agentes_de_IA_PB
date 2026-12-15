@@ -9,17 +9,25 @@ o schema (CREATE TABLE IF NOT EXISTS) e insere apenas o que ainda nao existe: e 
 """
 
 import sqlite3
+import bcrypt
 from datetime import datetime, timedelta, timezone
 
-from config import DATABASE_PATH
+from config import ( 
+    DATABASE_PATH, 
+    ADMIN_USERNAME, ADMIN_PASSWORD, 
+    ANALISTA_USERNAME, ANALISTA_PASSWORD, 
+    AGENT_API_USERNAME, AGENT_API_PASSWORD
+)
 
-# Hashes bcrypt (senha em claro nunca e armazenada).
-# admin    -> "Infnet@2025"
-# analista -> "Analista@2025"
+def hash_pass(plain_password: str) -> str:
+    return bcrypt.hashpw(plain_password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+
+# Senhas definidas por variavel de ambiente, NADA fica salvo no codigo.
 SEED_USERS = (
-    ("admin", "$2b$12$amXiNVuFpoj.05sIx9E.BeoPI.xU.osMtVU.1/NvfJRngJ5EreFMm", "admin"),
-    ("analista", "$2b$12$R4xiCxmxZliY9LFV5kpVfOamNsI/sPe1dimuUi2.yO5J1E1oJXkly", "user"),
-    ("agent", "$2b$12$R4xiCxmxZliY9LFV5kpVfOamNsI/sPe1dimuUi2.yO5J1E1oJXkly", "user"),
+    # username, password, role
+    (ADMIN_USERNAME, hash_pass(ADMIN_PASSWORD), "admin"),
+    (ANALISTA_USERNAME, hash_pass(ANALISTA_PASSWORD), "user"),
+    (AGENT_API_USERNAME, hash_pass(AGENT_API_PASSWORD), "user"),
 )
 
 # (username do dono, texto, intencao, confianca, horas atras). Dados de exemplo, nao saida de modelo.
