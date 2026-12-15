@@ -33,11 +33,11 @@ SEED_USERS = (
 # (username do dono, texto, intencao, confianca, horas atras). Dados de exemplo, nao saida de modelo.
 # admin fica com as predictions 1 e 2; analista com as 3, 4 e 5 (os testes de BOLA dependem disso).
 SEED_PREDICTIONS = (
-    ("admin", "My laptop stopped charging after the last update.", "Technical issue", 0.91, 30),
-    ("admin", "I was charged twice for the same subscription this month.", "Billing inquiry", 0.88, 26),
-    ("analista", "Please cancel my account effective immediately.", "Cancellation request", 0.95, 12),
-    ("analista", "I want my money back, the product arrived damaged.", "Refund request", 0.84, 6),
-    ("analista", "Does the premium plan include offline mode?", "Product inquiry", 0.79, 1),
+    (ADMIN_USERNAME, "My laptop stopped charging after the last update.", "Technical issue", 0.91, 30),
+    (ADMIN_USERNAME, "I was charged twice for the same subscription this month.", "Billing inquiry", 0.88, 26),
+    (ANALISTA_USERNAME, "Please cancel my account effective immediately.", "Cancellation request", 0.95, 12),
+    (ANALISTA_USERNAME, "I want my money back, the product arrived damaged.", "Refund request", 0.84, 6),
+    (ANALISTA_USERNAME, "Does the premium plan include offline mode?", "Product inquiry", 0.79, 1),
 )
 
 SEED_MODEL_VERSION = "seed-fixture"
